@@ -1,0 +1,769 @@
+
+// ==========================================
+// THEME COLORS
+// ==========================================
+
+$bg-page: #0d1117;
+$bg-card: #161b22;
+$bg-panel: #1c2230;
+$bg-hover: #252d3d;
+$border: #2a3348;
+
+$text: #e6edf3;
+$muted: #8b949e;
+$pink: #f63b7d;
+
+$green: #4ade80;
+$orange: #fbbf24;
+$red: #ef4444;
+
+
+// ==========================================
+// MAIN PAGE
+// ==========================================
+
+.interview-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  background: $bg-page;
+  color: $text;
+  font-family: "Segoe UI", sans-serif;
+  text-align: left;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  // ========================================
+  // MAIN LAYOUT
+  // ========================================
+
+  .interview-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 250px;
+    width: 100%;
+    max-width: 1600px;
+    min-height: calc(100vh - 48px);
+    margin: 0 auto;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .interview-divider {
+    display: none;
+  }
+
+
+  // ========================================
+  // LEFT NAVIGATION
+  // ========================================
+
+  .interview-nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 24px 14px;
+    background: $bg-panel;
+    border-right: 1px solid $border;
+  }
+
+  .interview-nav__label {
+    margin: 0 0 18px;
+    padding: 0 10px;
+    color: $muted;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .interview-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 12px;
+    margin-bottom: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: $muted;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: $bg-hover;
+      color: $text;
+    }
+
+    &--active {
+      background: rgba($pink, 0.12);
+      border-color: rgba($pink, 0.25);
+      color: $pink;
+    }
+  }
+
+  .interview-nav__icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+
+  // ========================================
+  // DOWNLOAD BUTTON
+  // ========================================
+
+  .primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 10px;
+    background: $pink;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: darken($pink, 8%);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+
+  // ========================================
+  // CENTER CONTENT
+  // ========================================
+
+  .interview-content {
+    width: 100%;
+    min-width: 0;
+    padding: 32px;
+    background: $bg-card;
+  }
+
+
+  // ========================================
+  // CONTENT HEADER
+  // ========================================
+
+  .content-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid $border;
+
+    h2 {
+      margin: 0;
+      color: $text;
+      font-size: 24px;
+      font-weight: 700;
+    }
+  }
+
+  .content-header__count {
+    padding: 6px 12px;
+    background: $bg-panel;
+    border: 1px solid $border;
+    border-radius: 20px;
+    color: $muted;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+
+  // ========================================
+  // QUESTION LIST
+  // ========================================
+
+  .q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+
+  // ========================================
+  // QUESTION CARD
+  // ========================================
+
+  .q-card {
+    background: $bg-panel;
+    border: 1px solid $border;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: rgba($pink, 0.5);
+    }
+  }
+
+  .q-card__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-card__index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 38px;
+    height: 34px;
+    padding: 6px 10px;
+    background: rgba($pink, 0.12);
+    border: 1px solid rgba($pink, 0.2);
+    border-radius: 8px;
+    color: $pink;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .q-card__question {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: $text;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .q-card__chevron {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: $muted;
+    transition: transform 0.2s ease;
+
+    &--open {
+      transform: rotate(180deg);
+      color: $pink;
+    }
+  }
+
+
+  // ========================================
+  // EXPANDED ANSWER
+  // ========================================
+
+  .q-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    background: $bg-card;
+    border-top: 1px solid $border;
+  }
+
+  .q-card__section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    p {
+      margin: 0;
+      color: $muted;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+  }
+
+  .q-card__tag {
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    &--intention {
+      color: $pink;
+      background: rgba($pink, 0.1);
+    }
+
+    &--answer {
+      color: $green;
+      background: rgba($green, 0.1);
+    }
+  }
+
+
+  // ========================================
+  // RIGHT SIDEBAR
+  // ========================================
+
+  .interview-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 24px 16px;
+    background: $bg-panel;
+    border-left: 1px solid $border;
+  }
+
+  .sidebar-divider {
+    height: 1px;
+    background: $border;
+  }
+
+
+  // ========================================
+  // MATCH SCORE
+  // ========================================
+
+  .match-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 12px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 12px;
+  }
+
+  .match-score__label {
+    margin: 0;
+    color: $text;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .match-score__ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border: 5px solid;
+    border-radius: 50%;
+
+    &.score--high {
+      color: $green;
+      border-color: $green;
+    }
+
+    &.score--mid {
+      color: $orange;
+      border-color: $orange;
+    }
+
+    &.score--low {
+      color: $red;
+      border-color: $red;
+    }
+  }
+
+  .match-score__value {
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  .match-score__pct {
+    font-size: 16px;
+  }
+
+  .match-score__sub {
+    margin: 0;
+    color: $muted;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+
+  // ========================================
+  // SKILL GAPS
+  // ========================================
+
+  .skill-gaps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 12px;
+  }
+
+  .skill-gaps__label {
+    margin: 0;
+    color: $text;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .skill-gaps__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+
+    &--high {
+      color: $red;
+      background: rgba($red, 0.1);
+      border-color: rgba($red, 0.25);
+    }
+
+    &--medium {
+      color: $orange;
+      background: rgba($orange, 0.1);
+      border-color: rgba($orange, 0.25);
+    }
+
+    &--low {
+      color: $green;
+      background: rgba($green, 0.1);
+      border-color: rgba($green, 0.25);
+    }
+  }
+
+
+  // ========================================
+  // ROADMAP TIMELINE
+  // ========================================
+
+  .roadmap-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 10px;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        $pink,
+        rgba($pink, 0.15)
+      );
+    }
+  }
+
+  .roadmap-day {
+    position: relative;
+    margin-left: 32px;
+    padding: 18px;
+    background: $bg-panel;
+    border: 1px solid $border;
+    border-radius: 12px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: -30px;
+      width: 14px;
+      height: 14px;
+      background: $bg-card;
+      border: 2px solid $pink;
+      border-radius: 50%;
+    }
+  }
+
+  .roadmap-day__header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .roadmap-day__badge {
+    padding: 5px 10px;
+    background: rgba($pink, 0.12);
+    border: 1px solid rgba($pink, 0.2);
+    border-radius: 20px;
+    color: $pink;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .roadmap-day__focus {
+    margin: 0;
+    color: $text;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .roadmap-day__tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 20px;
+    margin: 14px 0 0;
+    color: $muted;
+    font-size: 14px;
+    line-height: 1.6;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+
+  .roadmap-day__bullet {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    margin-top: 8px;
+    background: $pink;
+    border-radius: 50%;
+  }
+
+
+  // ========================================
+  // TABLET RESPONSIVE
+  // ========================================
+
+  @media (max-width: 1100px) {
+    padding: 12px;
+
+    .interview-layout {
+      grid-template-columns: 175px minmax(0, 1fr) 205px;
+      min-height: calc(100vh - 24px);
+    }
+
+    .interview-nav {
+      padding: 20px 10px;
+    }
+
+    .interview-nav__item {
+      padding: 11px 8px;
+      font-size: 12px;
+    }
+
+    .interview-content {
+      padding: 22px;
+    }
+
+    .interview-sidebar {
+      padding: 18px 12px;
+    }
+
+    .match-score {
+      padding: 16px 8px;
+    }
+
+    .match-score__ring {
+      width: 85px;
+      height: 85px;
+    }
+  }
+
+
+  // ========================================
+  // MOBILE RESPONSIVE
+  // ========================================
+
+  @media (max-width: 850px) {
+    padding: 0;
+
+    .interview-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "navigation"
+        "content"
+        "sidebar";
+      min-height: 100vh;
+      border-radius: 0;
+    }
+
+    // Navigation at top
+    .interview-nav {
+      grid-area: navigation;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px;
+      border-right: none;
+      border-bottom: 1px solid $border;
+    }
+
+    .nav-content {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .interview-nav__label {
+      width: 100%;
+      margin: 0 0 4px;
+    }
+
+    .interview-nav__item {
+      width: auto;
+      margin: 0;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .primary-button {
+      width: auto;
+      flex-shrink: 0;
+      padding: 11px 12px;
+      font-size: 12px;
+    }
+
+    // Center content
+    .interview-content {
+      grid-area: content;
+      padding: 24px;
+    }
+
+    // Sidebar below content
+    .interview-sidebar {
+      grid-area: sidebar;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 14px;
+      padding: 18px;
+      border-left: none;
+      border-top: 1px solid $border;
+    }
+
+    .sidebar-divider {
+      display: none;
+    }
+
+    .content-header h2 {
+      font-size: 20px;
+    }
+  }
+
+
+  // ========================================
+  // SMALL MOBILE
+  // ========================================
+
+  @media (max-width: 520px) {
+    .interview-nav {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .nav-content {
+      width: 100%;
+    }
+
+    .interview-nav__item {
+      flex: 1;
+      justify-content: center;
+      padding: 10px 6px;
+      font-size: 11px;
+    }
+
+    .primary-button {
+      width: 100%;
+      padding: 12px;
+    }
+
+    .interview-content {
+      padding: 16px;
+    }
+
+    .interview-sidebar {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
+
+    .content-header {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .content-header h2 {
+      font-size: 18px;
+    }
+
+    .content-header__count {
+      font-size: 11px;
+    }
+
+    .q-card__header {
+      padding: 13px;
+      gap: 9px;
+    }
+
+    .q-card__index {
+      min-width: 34px;
+      height: 30px;
+      font-size: 11px;
+    }
+
+    .q-card__question {
+      font-size: 13px;
+    }
+
+    .q-card__body {
+      padding: 14px;
+    }
+
+    .q-card__section p {
+      font-size: 13px;
+    }
+
+    .roadmap-day {
+      padding: 14px;
+    }
+
+    .roadmap-day__focus {
+      font-size: 15px;
+    }
+  }
+
+}
