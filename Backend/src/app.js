@@ -32,4 +32,8 @@ app.use((err, req, res, next) => {
     })
 })
 
+app.get("/", (req, res) => {
+    res.send("GEN-AI Backend is running successfully!")
+})
+
 module.exports = app;   
