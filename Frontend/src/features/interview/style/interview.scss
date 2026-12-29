@@ -1,4 +1,3 @@
-
 // ==========================================
 // THEME COLORS
 // ==========================================
@@ -25,7 +24,7 @@ $red: #ef4444;
 .interview-page {
   width: 100%;
   min-height: 100vh;
-  padding: 24px;
+  padding: 0;
   background: $bg-page;
   color: $text;
   font-family: "Segoe UI", sans-serif;
@@ -47,19 +46,16 @@ $red: #ef4444;
     display: grid;
     grid-template-columns: 220px minmax(0, 1fr) 250px;
     width: 100%;
-    max-width: 1600px;
-    min-height: calc(100vh - 48px);
-    margin: 0 auto;
+    min-height: 100vh;
+    margin: 0;
     background: $bg-card;
-    border: 1px solid $border;
-    border-radius: 16px;
-    overflow: hidden;
+    border: none;
+    border-radius: 0;
   }
 
   .interview-divider {
     display: none;
   }
-
 
   // ========================================
   // LEFT NAVIGATION
@@ -68,11 +64,15 @@ $red: #ef4444;
   .interview-nav {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 12px;
     min-width: 0;
     padding: 24px 14px;
     background: $bg-panel;
     border-right: 1px solid $border;
+  }
+
+  .nav-content {
+    flex: 1;
   }
 
   .interview-nav__label {
@@ -120,37 +120,31 @@ $red: #ef4444;
     flex-shrink: 0;
   }
 
-
   // ========================================
-  // DOWNLOAD BUTTON
+  // LOGOUT BUTTON
   // ========================================
 
-  .primary-button {
+  .logout-button {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
     padding: 12px 10px;
-    border: none;
+    background: rgba($red, 0.08);
+    border: 1px solid rgba($red, 0.3);
     border-radius: 10px;
-    background: $pink;
-    color: white;
+    color: $red;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s ease;
 
     &:hover {
-      background: darken($pink, 8%);
-    }
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+      background: rgba($red, 0.18);
+      border-color: $red;
     }
   }
-
 
   // ========================================
   // CENTER CONTENT
@@ -159,10 +153,15 @@ $red: #ef4444;
   .interview-content {
     width: 100%;
     min-width: 0;
-    padding: 32px;
-    background: $bg-card;
-  }
+    padding: 40px 36px;
+    background: #1c2229;
 
+    section {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+  }
 
   // ========================================
   // CONTENT HEADER
@@ -173,14 +172,14 @@ $red: #ef4444;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 24px;
-    padding-bottom: 18px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
     border-bottom: 1px solid $border;
 
     h2 {
       margin: 0;
       color: $text;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
     }
   }
@@ -195,7 +194,6 @@ $red: #ef4444;
     white-space: nowrap;
   }
 
-
   // ========================================
   // QUESTION LIST
   // ========================================
@@ -203,15 +201,16 @@ $red: #ef4444;
   .q-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
+    width: 100%;
   }
-
 
   // ========================================
   // QUESTION CARD
   // ========================================
 
   .q-card {
+    width: 100%;
     background: $bg-panel;
     border: 1px solid $border;
     border-radius: 12px;
@@ -226,9 +225,9 @@ $red: #ef4444;
   .q-card__header {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     width: 100%;
-    padding: 18px;
+    padding: 22px;
     cursor: pointer;
     user-select: none;
   }
@@ -273,7 +272,6 @@ $red: #ef4444;
     }
   }
 
-
   // ========================================
   // EXPANDED ANSWER
   // ========================================
@@ -281,8 +279,8 @@ $red: #ef4444;
   .q-card__body {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 18px;
+    gap: 16px;
+    padding: 22px;
     background: $bg-card;
     border-top: 1px solid $border;
   }
@@ -320,7 +318,6 @@ $red: #ef4444;
     }
   }
 
-
   // ========================================
   // RIGHT SIDEBAR
   // ========================================
@@ -340,6 +337,39 @@ $red: #ef4444;
     background: $border;
   }
 
+  // ========================================
+  // DOWNLOAD BUTTON
+  // ========================================
+
+  .primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 10px;
+    background: $pink;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: #df2c69;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .interview-sidebar .primary-button {
+    margin-top: auto;
+  }
 
   // ========================================
   // MATCH SCORE
@@ -406,7 +436,6 @@ $red: #ef4444;
     line-height: 1.5;
   }
 
-
   // ========================================
   // SKILL GAPS
   // ========================================
@@ -461,7 +490,6 @@ $red: #ef4444;
       border-color: rgba($green, 0.25);
     }
   }
-
 
   // ========================================
   // ROADMAP TIMELINE
@@ -537,8 +565,9 @@ $red: #ef4444;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-left: 20px;
+    padding-left: 0;
     margin: 14px 0 0;
+    list-style: none;
     color: $muted;
     font-size: 14px;
     line-height: 1.6;
@@ -559,17 +588,13 @@ $red: #ef4444;
     border-radius: 50%;
   }
 
-
   // ========================================
   // TABLET RESPONSIVE
   // ========================================
 
   @media (max-width: 1100px) {
-    padding: 12px;
-
     .interview-layout {
       grid-template-columns: 175px minmax(0, 1fr) 205px;
-      min-height: calc(100vh - 24px);
     }
 
     .interview-nav {
@@ -582,7 +607,7 @@ $red: #ef4444;
     }
 
     .interview-content {
-      padding: 22px;
+      padding: 24px 20px;
     }
 
     .interview-sidebar {
@@ -599,25 +624,19 @@ $red: #ef4444;
     }
   }
 
-
   // ========================================
   // MOBILE RESPONSIVE
   // ========================================
 
   @media (max-width: 850px) {
-    padding: 0;
-
     .interview-layout {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
         "navigation"
         "content"
         "sidebar";
-      min-height: 100vh;
-      border-radius: 0;
     }
 
-    // Navigation at top
     .interview-nav {
       grid-area: navigation;
       flex-direction: row;
@@ -650,20 +669,15 @@ $red: #ef4444;
       font-size: 12px;
     }
 
-    .primary-button {
+    .logout-button {
       width: auto;
-      flex-shrink: 0;
-      padding: 11px 12px;
-      font-size: 12px;
     }
 
-    // Center content
     .interview-content {
       grid-area: content;
       padding: 24px;
     }
 
-    // Sidebar below content
     .interview-sidebar {
       grid-area: sidebar;
       display: grid;
@@ -675,6 +689,10 @@ $red: #ef4444;
       border-top: 1px solid $border;
     }
 
+    .interview-sidebar .primary-button {
+      grid-column: 1 / -1;
+    }
+
     .sidebar-divider {
       display: none;
     }
@@ -683,7 +701,6 @@ $red: #ef4444;
       font-size: 20px;
     }
   }
-
 
   // ========================================
   // SMALL MOBILE
@@ -707,9 +724,8 @@ $red: #ef4444;
       font-size: 11px;
     }
 
-    .primary-button {
+    .logout-button {
       width: 100%;
-      padding: 12px;
     }
 
     .interview-content {
@@ -732,6 +748,10 @@ $red: #ef4444;
 
     .content-header__count {
       font-size: 11px;
+    }
+
+    .q-list {
+      gap: 12px;
     }
 
     .q-card__header {
@@ -765,5 +785,4 @@ $red: #ef4444;
       font-size: 15px;
     }
   }
-
 }

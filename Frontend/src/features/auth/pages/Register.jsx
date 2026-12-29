@@ -11,9 +11,26 @@ const Register = () => {
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+    const [error, setError] = useState("")
 
     const handleSubmit = async (e) => {
         e.preventDefault()
+        setError("")
+
+        if (!username.trim()) {
+            setError("Please enter your username.")
+            return
+        }
+
+        if (!email.trim()) {
+            setError("Please enter your email.")
+            return
+        }
+
+        if (!password) {
+            setError("Please enter your password.")
+            return
+        }
 
         try {
             const success = await handleRegister({
@@ -27,16 +44,16 @@ const Register = () => {
             }
         }
         catch (err) {
-            console.error("Registration failed:", err)
+            setError(
+                err.response?.data?.message ||
+                err.response?.data?.error ||
+                "Registration failed. Please try again."
+            )
         }
     }
 
     if (loading) {
-        return (
-            <main>
-                <h1>Loading...</h1>
-            </main>
-        )
+        return <main><h1>Loading...</h1></main>
     }
 
     return (
@@ -50,7 +67,6 @@ const Register = () => {
                         <input
                             type="text"
                             id="username"
-                            name="username"
                             placeholder="Enter username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
@@ -63,7 +79,6 @@ const Register = () => {
                         <input
                             type="email"
                             id="email"
-                            name="email"
                             placeholder="Enter email address"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
@@ -76,13 +91,14 @@ const Register = () => {
                         <input
                             type="password"
                             id="password"
-                            name="password"
                             placeholder="Enter password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
                         />
                     </div>
+
+                    {error && <p className="error-message">{error}</p>}
 
                     <button type="submit" className="button primary-button">
                         Register

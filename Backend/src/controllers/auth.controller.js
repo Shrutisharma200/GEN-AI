@@ -20,15 +20,27 @@ async function registerUserController(req, res) {
         })
     }
 
-    const isUserAlreadyExists = await userModel.findOne({
-        $or: [{ username }, { email }]
+    if (password.length < 8) {
+    return res.status(400).json({
+        message: "Password must be at least 8 characters long"
     })
+}
 
-    if (isUserAlreadyExists) {
-        return res.status(400).json({
-            message: "Account already exists with this email address or username"
-        })
-    }
+    const existingEmail = await userModel.findOne({ email })
+
+if (existingEmail) {
+    return res.status(409).json({
+        message: "Email already registered"
+    })
+}
+
+const existingUsername = await userModel.findOne({ username })
+
+if (existingUsername) {
+    return res.status(409).json({
+        message: "Username already taken"
+    })
+}
 
     const hash = await bcrypt.hash(password, 10)
 

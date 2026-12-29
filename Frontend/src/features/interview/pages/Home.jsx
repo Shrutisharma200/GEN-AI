@@ -2,6 +2,7 @@ import { useState, useRef } from "react"
 import { useInterview } from "../hooks/useinterview"
 import "../style/home.scss"
 import { useNavigate } from "react-router"
+import { useAuth } from "../../auth/hooks/useAuth"
 
 const Home = () => {
   const { loading, generateReport, reports } = useInterview()
@@ -13,6 +14,16 @@ const Home = () => {
 
   const resumeInputRef = useRef(null)
   const navigate = useNavigate()
+  const { handleLogout } = useAuth()
+
+  const logoutUser = async () => {
+    try {
+      await handleLogout()
+      navigate("/login")
+    } catch (error) {
+      alert("Logout failed. Please try again.")
+    }
+  }
 
   const handleGenerateReport = async (e) => {
     e.preventDefault()
@@ -80,14 +91,16 @@ const Home = () => {
   return (
     <main className="interview-plan">
 
+    
       <header className="plan-header">
-        <span className="header-tag">
-          AI INTERVIEW PREPARATION
-        </span>
 
         <h1>
           Create Your Custom <span>Interview Plan</span>
-        </h1>
+        </h1> 
+
+          <span className="header-tag">
+          AI INTERVIEW PREPARATION
+        </span>
 
         <p>
           Let our AI analyze the job requirements and your unique
@@ -297,13 +310,12 @@ Example: Frontend Developer required with knowledge of React, JavaScript, HTML, 
                   </p>
 
                   <p
-                    className={`match-score ${
-                      report.matchScore >= 80
-                        ? "score--high"
-                        : report.matchScore >= 60
-                          ? "score--mid"
-                          : "score--low"
-                    }`}
+                    className={`match-score ${report.matchScore >= 80
+                      ? "score--high"
+                      : report.matchScore >= 60
+                        ? "score--mid"
+                        : "score--low"
+                      }`}
                   >
                     Match Score: {report.matchScore}%
                   </p>

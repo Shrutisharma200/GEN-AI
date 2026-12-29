@@ -1,4 +1,3 @@
-
 $bg-card: #202229;
 $border-color: #30323b;
 $accent: #f63b7d;
@@ -605,4 +604,13 @@ $accent: #f63b7d;
   .reports-heading {
     align-items: flex-start;
   }
+}
+.logout-button {
+  background: #f63b7d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 15px;
 }
